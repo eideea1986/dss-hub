@@ -1,0 +1,13 @@
+[Unit]
+Description=DSS Hub API
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/node /opt/dss-hub-api/server.js
+WorkingDirectory=/opt/dss-hub-api
+Restart=always
+User=root
+Environment=PORT=8080
+
+[Install]
+WantedBy=multi-user.target

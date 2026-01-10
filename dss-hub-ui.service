@@ -1,0 +1,12 @@
+[Unit]
+Description=DSS Hub UI
+After=network.target dss-hub-api.service
+
+[Service]
+ExecStart=/usr/local/bin/serve -s build -l 3000
+WorkingDirectory=/opt/dss-hub-ui
+Restart=always
+User=root
+
+[Install]
+WantedBy=multi-user.target
